@@ -13,5 +13,10 @@
     "method": "reciprocal_rank_fusion",
     "rrf_k": 60
   },
-  "first_stage_k": 100
+  "first_stage_k": 100,
+  "tools": {
+    "max_top_k": 20,
+    "default_top_k": 5,
+    "snippet_chars": 200
+  }
 }
