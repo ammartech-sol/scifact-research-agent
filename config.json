@@ -18,5 +18,18 @@
     "max_top_k": 20,
     "default_top_k": 5,
     "snippet_chars": 200
+  },
+  "agent": {
+    "model": "deepseek-flash",
+    "max_steps": 6,
+    "max_tool_retries": 2,
+    "max_cost_usd": 0.02,
+    "max_seconds": 35,
+    "max_output_tokens": 1500,
+    "prices_per_million_usd": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.30,
+      "output": 1.20
+    }
   }
 }
