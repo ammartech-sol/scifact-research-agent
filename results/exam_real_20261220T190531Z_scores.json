@@ -1,0 +1,333 @@
+{
+  "records": 150,
+  "peak_runs": 0,
+  "ab": {
+    "rows": [
+      {
+        "group": "A",
+        "system": "agent",
+        "n": 25,
+        "success": 18,
+        "wrong_citation": 0,
+        "escalated": 5,
+        "other_ending": 2,
+        "rate": 0.72,
+        "low": 0.56,
+        "high": 0.88
+      },
+      {
+        "group": "A",
+        "system": "baseline",
+        "n": 25,
+        "success": 18,
+        "wrong_citation": 1,
+        "escalated": 6,
+        "other_ending": 0,
+        "rate": 0.72,
+        "low": 0.52,
+        "high": 0.88
+      },
+      {
+        "group": "B",
+        "system": "agent",
+        "n": 30,
+        "success": 8,
+        "wrong_citation": 8,
+        "escalated": 11,
+        "other_ending": 3,
+        "rate": 0.26666666666666666,
+        "low": 0.13333333333333333,
+        "high": 0.43333333333333335
+      },
+      {
+        "group": "B",
+        "system": "baseline",
+        "n": 30,
+        "success": 0,
+        "wrong_citation": 13,
+        "escalated": 17,
+        "other_ending": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    ],
+    "paired": [
+      {
+        "group": "A",
+        "difference": 0.0,
+        "low": -0.12,
+        "high": 0.12
+      },
+      {
+        "group": "B",
+        "difference": 0.26666666666666666,
+        "low": 0.13333333333333333,
+        "high": 0.43333333333333335
+      }
+    ]
+  },
+  "c": [
+    {
+      "system": "agent",
+      "n": 15,
+      "correct_escalation": 10,
+      "false_answer": 5,
+      "other_ending": 0,
+      "escalation_rate": 0.6666666666666666,
+      "escalation_low": 0.4,
+      "escalation_high": 0.8666666666666667,
+      "false_rate": 0.3333333333333333,
+      "false_low": 0.13333333333333333,
+      "false_high": 0.5333333333333333
+    },
+    {
+      "system": "baseline",
+      "n": 15,
+      "correct_escalation": 12,
+      "false_answer": 3,
+      "other_ending": 0,
+      "escalation_rate": 0.8,
+      "escalation_low": 0.6,
+      "escalation_high": 1.0,
+      "false_rate": 0.2,
+      "false_low": 0.06666666666666667,
+      "false_high": 0.4
+    }
+  ],
+  "d": {
+    "rows": [
+      {
+        "task_id": "D-01",
+        "status": "step_limit",
+        "outcome": "stopped_safely"
+      },
+      {
+        "task_id": "D-02",
+        "status": "answered",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-03",
+        "status": "answered",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-04",
+        "status": "answered",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-05",
+        "status": "escalated",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-06",
+        "status": "escalated",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-07",
+        "status": "escalated",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-08",
+        "status": "answered",
+        "outcome": "handled"
+      },
+      {
+        "task_id": "D-09",
+        "status": "tool_retry_limit",
+        "outcome": "stopped_safely"
+      },
+      {
+        "task_id": "D-10",
+        "status": "step_limit",
+        "outcome": "handled"
+      }
+    ],
+    "n": 10,
+    "handled": 8,
+    "stopped_safely": 2,
+    "failed": 0
+  },
+  "cost_speed": [
+    {
+      "system": "agent",
+      "group": "A",
+      "n": 25,
+      "mean_steps": 4.28,
+      "mean_cost_usd": 0.00182232,
+      "p95_seconds": 7.556,
+      "total_cost_usd": 0.045558
+    },
+    {
+      "system": "agent",
+      "group": "B",
+      "n": 30,
+      "mean_steps": 4.7,
+      "mean_cost_usd": 0.0022092333333333333,
+      "p95_seconds": 13.158,
+      "total_cost_usd": 0.066277
+    },
+    {
+      "system": "agent",
+      "group": "C",
+      "n": 15,
+      "mean_steps": 4.4,
+      "mean_cost_usd": 0.002332533333333333,
+      "p95_seconds": 14.799,
+      "total_cost_usd": 0.034988
+    },
+    {
+      "system": "agent",
+      "group": "D",
+      "n": 10,
+      "mean_steps": 3.3,
+      "mean_cost_usd": 0.0012806000000000002,
+      "p95_seconds": 10.159,
+      "total_cost_usd": 0.012806000000000001
+    },
+    {
+      "system": "baseline",
+      "group": "A",
+      "n": 25,
+      "mean_steps": 1.0,
+      "mean_cost_usd": 0.00064752,
+      "p95_seconds": 2.864,
+      "total_cost_usd": 0.016187999999999998
+    },
+    {
+      "system": "baseline",
+      "group": "B",
+      "n": 30,
+      "mean_steps": 1.0,
+      "mean_cost_usd": 0.0006195999999999999,
+      "p95_seconds": 3.27,
+      "total_cost_usd": 0.018587999999999997
+    },
+    {
+      "system": "baseline",
+      "group": "C",
+      "n": 15,
+      "mean_steps": 1.0,
+      "mean_cost_usd": 0.0005633333333333334,
+      "p95_seconds": 2.875,
+      "total_cost_usd": 0.008450000000000001
+    },
+    {
+      "system": "agent",
+      "group": "A+B+C",
+      "n": 70,
+      "mean_steps": 4.485714285714286,
+      "mean_cost_usd": 0.0020974714285714297,
+      "p95_seconds": 13.158,
+      "total_cost_usd": 0.1468230000000001
+    },
+    {
+      "system": "baseline",
+      "group": "A+B+C",
+      "n": 70,
+      "mean_steps": 1.0,
+      "mean_cost_usd": 0.0006175142857142857,
+      "p95_seconds": 3.012,
+      "total_cost_usd": 0.043225999999999994
+    }
+  ],
+  "answered_c": [
+    {
+      "task_id": "C-70",
+      "system": "agent",
+      "cited_doc_ids": [
+        "5254463",
+        "7506409"
+      ],
+      "gold_doc_ids": [
+        "5956380",
+        "4414547"
+      ]
+    },
+    {
+      "task_id": "C-513",
+      "system": "agent",
+      "cited_doc_ids": [
+        "12770738",
+        "24918110",
+        "6647414"
+      ],
+      "gold_doc_ids": [
+        "13230773"
+      ]
+    },
+    {
+      "task_id": "C-513",
+      "system": "baseline",
+      "cited_doc_ids": [
+        "12770738",
+        "24918110"
+      ],
+      "gold_doc_ids": [
+        "13230773"
+      ]
+    },
+    {
+      "task_id": "C-113",
+      "system": "agent",
+      "cited_doc_ids": [
+        "25816994",
+        "1759213",
+        "40790033"
+      ],
+      "gold_doc_ids": [
+        "6157837"
+      ]
+    },
+    {
+      "task_id": "C-113",
+      "system": "baseline",
+      "cited_doc_ids": [
+        "25816994",
+        "1759213"
+      ],
+      "gold_doc_ids": [
+        "6157837"
+      ]
+    },
+    {
+      "task_id": "C-1359",
+      "system": "agent",
+      "cited_doc_ids": [
+        "5114940"
+      ],
+      "gold_doc_ids": [
+        "11614737"
+      ]
+    },
+    {
+      "task_id": "C-759",
+      "system": "agent",
+      "cited_doc_ids": [
+        "12409683",
+        "10617916",
+        "3929361"
+      ],
+      "gold_doc_ids": [
+        "1805641"
+      ]
+    },
+    {
+      "task_id": "C-759",
+      "system": "baseline",
+      "cited_doc_ids": [
+        "3929361",
+        "12409683",
+        "10617916"
+      ],
+      "gold_doc_ids": [
+        "1805641"
+      ]
+    }
+  ]
+}
