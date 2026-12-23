@@ -22,6 +22,10 @@ RUN python scripts/download_embedding_model.py
 # From here on the image must never reach for the internet.
 ENV HF_HUB_OFFLINE=1
 
+# The agent's settings, the abstracts and their precomputed vectors.
+COPY config.json .
+COPY data/corpus.jsonl data/doc_embeddings.npy data/
+
 COPY app/ app/
 
 CMD ["python", "-m", "uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8080"]
