@@ -20,6 +20,24 @@ Resources:
       Environment:
         Variables:
           AWS_LWA_ASYNC_INIT: "true"
+          DEEPSEEK_KEY_PARAMETER: /scifact-agent/deepseek-api-key
+          API_KEY_PARAMETER: /scifact-agent/api-key
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Sid: ReadTheTwoSecrets
+              Effect: Allow
+              Action: ssm:GetParameter
+              Resource:
+                - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/scifact-agent/deepseek-api-key
+                - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/scifact-agent/api-key
+            - Sid: DecryptThroughSsmOnly
+              Effect: Allow
+              Action: kms:Decrypt
+              Resource: !Sub arn:aws:kms:${AWS::Region}:${AWS::AccountId}:key/*
+              Condition:
+                StringEquals:
+                  kms:ViaService: !Sub ssm.${AWS::Region}.amazonaws.com
       FunctionUrlConfig:
         AuthType: NONE
 

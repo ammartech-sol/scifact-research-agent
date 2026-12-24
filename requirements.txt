@@ -12,3 +12,7 @@ PyStemmer==3.1.0
 transformers==5.22.1
 scipy==1.17.1
 scikit-learn==1.9.1
+
+# DeepSeek is called through the openai library; boto3 reads the keys from SSM.
+openai==3.46.0
+boto3==1.45.7
