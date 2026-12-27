@@ -6,6 +6,9 @@ Parameters:
   ImageUri:
     Type: String
     Description: Full ECR image address with its tag, pushed before deploying
+  AlarmEmail:
+    Type: String
+    Description: Where error alarms are sent. Passed at deploy time so it stays out of the repo
 
 Resources:
   AgentFunction:
@@ -47,8 +50,70 @@ Resources:
       LogGroupName: !Sub /aws/lambda/${AgentFunction}
       RetentionInDays: 14
 
+  AlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlarmEmail
+
+  # Counts the agent's ERROR log lines. Running out of steps is expected behaviour, so it is left out.
+  AgentErrorMetricFilter:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref AgentLogGroup
+      FilterPattern: '{ ($.level = "ERROR") && ($.outcome != "step_limit") }'
+      MetricTransformations:
+        - MetricNamespace: scifact-agent
+          MetricName: AgentErrorLines
+          MetricValue: "1"
+
+  # One alarm over three signals: agent errors, crashes or timeouts, and 5xx replies from the URL.
+  AgentErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: scifact-agent-errors
+      AlarmDescription: The agent logged an error, the function failed, or the URL returned a 5xx
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+      Metrics:
+        - Id: total
+          Expression: FILL(agent, 0) + FILL(crashes, 0) + FILL(web, 0)
+        - Id: agent
+          ReturnData: false
+          MetricStat:
+            Period: 60
+            Stat: Sum
+            Metric:
+              Namespace: scifact-agent
+              MetricName: AgentErrorLines
+        - Id: crashes
+          ReturnData: false
+          MetricStat:
+            Period: 60
+            Stat: Sum
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref AgentFunction
+        - Id: web
+          ReturnData: false
+          MetricStat:
+            Period: 60
+            Stat: Sum
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Url5xxCount
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref AgentFunction
+
 Outputs:
   AgentUrl:
     Value: !GetAtt AgentFunctionUrl.FunctionUrl
-
-      
